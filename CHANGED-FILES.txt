@@ -1,10 +1,30 @@
-DECAN API HUB — changed deployment files
+DECAN API HUB — BUILD FIX CHANGED FILES
 
-package.json
-package-lock.json
-wrangler.jsonc
-.npmrc
-.env
-.env.example
-.github/workflows/ci.yml
-.github/workflows/deploy.yml
+These are the files to copy into the project root, replacing the existing files.
+
+1. vite.config.ts
+   - Keeps the Cloudflare Worker assigned to the React Router SSR environment.
+   - Removes the extra manual `environments.ssr` block that was duplicating/overriding the SSR environment configuration.
+
+2. react-router.config.ts
+   - Enables React Router's Vite Environment API compatibility flag required by the Cloudflare React Router integration.
+
+3. package.json
+   - Retains the dependency alignment from the previous fix.
+
+4. package-lock.json
+   - Retains the dependency lock from the previous fix.
+
+5. .npmrc
+   - Keeps legacy-peer-deps=true so Cloudflare's npm clean-install can resolve the Workers Types peer mismatch.
+
+6. .env / .env.example / wrangler.jsonc
+   - Retained with the values previously supplied.
+
+7. GitHub workflows
+   - Retain npm ci --legacy-peer-deps.
+
+IMPORTANT:
+- database_id and KV namespace id remain placeholders because real Cloudflare resource IDs were not supplied and must not be invented.
+- The build log provided by the user confirms dependency installation now succeeds. The remaining failure occurs inside Vite's CommonJS resolver before modules are transformed.
+- This package was not falsely marked as deployment-tested. The environment available here could not complete a fresh npm install within the execution limit, so the Cloudflare build itself must be re-run after these changes.

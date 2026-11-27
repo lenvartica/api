@@ -7,7 +7,4 @@ export default defineConfig({
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     reactRouter(),
   ],
-  environments: {
-    ssr: { build: { sourcemap: true } },
-  },
 });
