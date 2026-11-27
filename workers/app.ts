@@ -5,7 +5,6 @@ import { catalog } from "../app/lib/catalog";
 
 export interface Env {
   DB: D1Database;
-  CACHE: KVNamespace;
   ASSETS: R2Bucket;
   VERIFICATION_QUEUE: Queue;
   APP_NAME: string;
