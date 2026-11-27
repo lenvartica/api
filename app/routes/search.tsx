@@ -1,0 +1,4 @@
+import { Link, useSearchParams } from "react-router";
+import { Search } from "lucide-react";
+import { catalog } from "../lib/catalog";
+export default function SearchPage(){const [params]=useSearchParams();const q=params.get("q")||"";const results=catalog.filter(x=>`${x.name} ${x.provider} ${x.description} ${x.tags.join(" ")}`.toLowerCase().includes(q.toLowerCase()));return <div className="page"><div className="container"><div className="page-heading"><div><div className="eyebrow">SEARCH</div><h1>Search results</h1><p>{q?`Results for “${q}”`:"Search the API catalog."}</p></div></div><form className="search-input search-page-input"><Search size={18}/><input name="q" defaultValue={q} placeholder="Search APIs..." /><button>Search</button></form><div className="api-grid">{results.map(api=><Link className="api-card" to={`/apis/${api.slug}`} key={api.slug}><div className="api-logo">{api.name[0]}</div><h3>{api.name}</h3><p>{api.description}</p></Link>)}</div></div></div>}

@@ -1,0 +1,3 @@
+import { Link, useParams } from "react-router";
+import { catalog } from "../lib/catalog";
+export default function ProviderDetail(){const {slug=""}=useParams();const provider=slug.replace(/-/g," ");const items=catalog.filter(x=>x.provider.toLowerCase()===provider.toLowerCase());return <div className="page"><div className="container"><div className="page-heading"><div><div className="eyebrow">PROVIDER</div><h1>{items[0]?.provider || provider}</h1><p>{items.length} API records.</p></div></div><div className="api-grid">{items.map(api=><Link className="api-card" to={`/apis/${api.slug}`} key={api.slug}><div className="api-logo">{api.name[0]}</div><h3>{api.name}</h3><p>{api.description}</p></Link>)}</div></div></div>}
