@@ -3,13 +3,18 @@
   "name": "api",
   "main": "./workers/app.ts",
   "compatibility_date": "2026-11-26",
+
   "observability": {
     "enabled": true
   },
+
   "upload_source_maps": true,
+
   "assets": {
+    "directory": "./build/client",
     "not_found_handling": "single-page-application"
   },
+
   "d1_databases": [
     {
       "binding": "DB",
@@ -18,12 +23,14 @@
       "migrations_dir": "./db/migrations"
     }
   ],
+
   "r2_buckets": [
     {
       "binding": "ASSETS",
       "bucket_name": "decan-api-hub-assets"
     }
   ],
+
   "queues": {
     "producers": [
       {
@@ -32,11 +39,13 @@
       }
     ]
   },
+
   "triggers": {
     "crons": [
       "*/15 * * * *"
     ]
   },
+
   "vars": {
     "APP_NAME": "DECAN API HUB",
     "APP_URL": "https://api.decankonnect.co.ke",
