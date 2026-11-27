@@ -1,0 +1,10 @@
+DECAN API HUB — changed deployment files
+
+package.json
+package-lock.json
+wrangler.jsonc
+.npmrc
+.env
+.env.example
+.github/workflows/ci.yml
+.github/workflows/deploy.yml

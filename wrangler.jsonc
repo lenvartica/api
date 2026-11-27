@@ -38,6 +38,12 @@
   },
   "vars": {
     "APP_NAME": "DECAN API HUB",
-    "APP_URL": "http://localhost:5173"
+    "APP_URL": "http://api.decankonnect.co.ke",
+    "AI_API_KEY": "",
+    "AI_PROVIDER": "",
+    "CREDENTIAL_ENCRYPTION_KEY": "UYWLuddcAzFCNy0SJ0HFwsD3mEDrKfEzCNOZCSgxdQo=",
+    "SESSION_SECRET": "z6tBslw5eWSKUxkEw3WRepqoAIOO1qyTIQTkw70J6BRZKYesv5B4kSNB015TL8KA",
+    "TURNSTILE_SECRET_KEY": "",
+    "TURNSTILE_SITE_KEY": ""
   }
 }
