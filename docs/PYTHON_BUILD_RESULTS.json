@@ -1,0 +1,10 @@
+{
+  "command": "uv run pywrangler deploy --dry-run",
+  "result": "passed",
+  "uncompressed_kib": 24456.03,
+  "gzip_kib": 5306.36,
+  "bindings": "none configured",
+  "runtime_validation": false,
+  "deployment_attempted": false,
+  "django_tests_passed": 36
+}

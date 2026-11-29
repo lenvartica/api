@@ -39,3 +39,7 @@ Cloudflare native job scheduling and network delivery are not wired up. Local ru
 Local project backup before the v0.2 migration is in ../backups/decan-20261129-162105.zip plus a separate consistent SQLite backup and SHA-256 manifest. Archive CRC and SQLite integrity checks passed. These are backups of the workspace v0.1 application, not of the inaccessible live website. Roll back local code/data together with the server stopped, using the matched source and DB snapshots. Backup recovery has not been rehearsed against Cloudflare.
 
 Local restore verification: the pre-change source and matched database were restored into an isolated directory. Restored Django system checks passed and SQLite integrity was OK. See docs/BACKUP_RESTORE_TEST.json. This validates the local backup only, not any remote production backup.
+
+## Build configuration correction
+
+See CLOUDFLARE_BUILD_FIX.md for exact Workers Builds settings. Root npm run build is not valid for the Django service. requirements-local.txt is for local pip installs; pyproject.toml/uv.lock drive Python Workers tooling. A staged worker_src/ directory prevents unrelated local virtual environments from being uploaded. Python Worker bundle dry-run now passes, but D1 bindings and runtime deployment remain unverified. Configure exact staging hosts using DECAN_ALLOWED_HOSTS and DECAN_CSRF_TRUSTED_ORIGINS Worker variables.

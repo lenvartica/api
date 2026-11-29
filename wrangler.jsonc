@@ -1,10 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "decan-api-hub-staging",
-  "main": "worker.py",
+  "main": "worker_src/worker.py",
   "compatibility_date": "2026-11-29",
-  "compatibility_flags": ["python_workers"],
-  "workers_dev": true
-  // Add a real DB D1 binding returned by `pywrangler d1 create`.
-  // No production custom domain is configured intentionally.
+  "compatibility_flags": [
+    "python_workers"
+  ],
+  "workers_dev": true,
+  "build": {
+    "command": "python scripts/prepare_worker.py"
+  }
 }

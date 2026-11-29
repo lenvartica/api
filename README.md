@@ -5,7 +5,7 @@ Version 0.2.0 — working development application. Not the completed 30-phase pr
 ## Start
 
 ```sh
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-local.txt
 python manage.py migrate
 python manage.py seed_catalog
 python manage.py runserver 0.0.0.0:8000

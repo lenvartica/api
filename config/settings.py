@@ -35,3 +35,14 @@ SESSION_COOKIE_SAMESITE = 'Lax'
 EDGE_SHARED_SECRET = os.environ.get('EDGE_SHARED_SECRET','')
 if os.environ.get('CLOUDFLARE_RUNTIME') == '1':
     EDGE_SHARED_SECRET = getattr(env,'EDGE_SHARED_SECRET','')
+
+# Explicit host configuration for staging/custom domains; never use '*'.
+_host_config = os.environ.get('DECAN_ALLOWED_HOSTS', '')
+_origin_config = os.environ.get('DECAN_CSRF_TRUSTED_ORIGINS', '')
+if os.environ.get('CLOUDFLARE_RUNTIME') == '1':
+    _host_config = getattr(env, 'DECAN_ALLOWED_HOSTS', _host_config)
+    _origin_config = getattr(env, 'DECAN_CSRF_TRUSTED_ORIGINS', _origin_config)
+if _host_config:
+    ALLOWED_HOSTS = [h.strip() for h in _host_config.split(',') if h.strip()]
+if _origin_config:
+    CSRF_TRUSTED_ORIGINS = [h.strip() for h in _origin_config.split(',') if h.strip()]
