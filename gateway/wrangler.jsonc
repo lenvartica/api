@@ -1,0 +1,9 @@
+{
+  "name": "decan-gateway-staging",
+  "main": "index.ts",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "services": [{"binding":"APP","service":"decan-api-hub-staging"}],
+  "durable_objects": {"bindings":[{"name":"QUOTAS","class_name":"QuotaCoordinator"}]},
+  "migrations":[{"tag":"v1","new_sqlite_classes":["QuotaCoordinator"]}]
+}

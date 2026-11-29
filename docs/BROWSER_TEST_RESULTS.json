@@ -1,0 +1,15 @@
+{
+  "passed": [
+    "desktop homepage",
+    "registration and session",
+    "key creation",
+    "authenticated playground request",
+    "saved request",
+    "POST playground echo",
+    "all workspace pages",
+    "actual dashboard usage",
+    "mobile homepage no horizontal overflow",
+    "no JavaScript page errors"
+  ],
+  "account_removed": true
+}

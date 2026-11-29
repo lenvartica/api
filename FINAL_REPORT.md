@@ -1,23 +1,27 @@
-# Implementation report
+# DECAN implementation report — v0.2.0
 
-## Delivered
+## Completed in workspace
 
-Working local Django application with a persistent SQLite database and real backend-connected pages. Source and docs are in this directory. Original public-site findings are in ../DECAN_INITIAL_AUDIT.md.
+Extended the isolated working Django build with developer API metadata ownership/review/publication, endpoint definitions, sanitized Markdown, filtered analytics, private collections, expanded multi-method playground, JSON auth/key APIs, origin/IP key restrictions, password changes/audit history, local abuse throttles, in-process monitoring/history/incident records, queued signed HTTPS webhooks with retries, staff operations and crawler metadata. Added a TypeScript Cloudflare gateway/DO candidate.
 
-## Preserved and changed
+## Backups and migrations
 
-No access to the existing repository or account was available. No old source/data was backed up, removed or overwritten. No DNS changes or Cloudflare resources were created. This is a new isolated application, not a verified production rebuild.
+Workspace v0.1 source and SQLite were backed up before edits: ../backups/decan-20261129-162105.zip and .sqlite3, with SHA-256 manifest. Verified archive CRC and SQLite integrity; no live production backup was possible. Applied hub migration 0002 after 0001; no existing tables/data were deleted. New catalog seed adds actual implemented APIs without overwriting existing records.
 
-## Verification
+## Tests
 
-14 Django tests passed; Django system check found no issues. All built-in migrations and hub initial migration applied locally. No automated browser, production load or Cloudflare Python/D1 tests have run.
+36 Django tests passed; Django system check passed. Chromium browser smoke test passed 10 checks: desktop portal, registration/session, key creation, authenticated playground, save, POST echo, workspace pages, actual usage, mobile overflow, no JS errors. Gateway TypeScript check and Wrangler dry-run passed. Screenshots/results are under docs/. Webhook signature/retry tests use mocked transport; no external delivery, Cloudflare Python/D1, DO concurrency or production security/load tests were completed.
 
-## Routes
+## URLs
 
-Portal: /. Docs: /docs/. Playground: /playground/. Dashboard: /dashboard/. Admin: /control/ (create your own staff user). Actual APIs and authentication behavior are listed in API_DOCUMENTATION.md.
+Running preview: root /. Docs: /docs/. Dashboard: /dashboard/. Developer API management: /workspace/apis/. Custom staff admin: /operations/. Django administration: /control/. No default staff account: create one interactively. Production api.decankonnect.co.ke was NOT changed or deployed.
 
-## Remaining work
+## Infrastructure and limitations
 
-Existing repository audit and usable backup; Cloudflare dependency/runtime validation; D1 staging/migrations; TypeScript gateway and distributed quotas; anonymous/auth abuse controls; cron monitoring/history; developer API management/publication; webhooks; complete API reference schemas; verification/reset workflows; legal policies; retention and account deletion; accessibility/browser/load testing; production security audit; domain cutover and rollback drill. Optional AI and external integrations are not implemented.
+No account resources, DNS records, paid services or production databases were created/modified. Cloudflare gateway bundle is not a deployed gateway. Monitoring checks handlers in-process, not external network uptime. Jobs must be explicitly run/scheduled; Python socket delivery is not a verified Workers transport. The original 30-phase specification is not complete; docs/FEATURE_MATRIX.md records remaining work. No ecosystem applications or AI providers are represented as integrated.
 
-Production URL is not deployed by this build. Rollback procedures and required launch gates are in DEPLOYMENT.md. Do not mark the original 30-phase specification complete.
+## Rollback
+
+Stop the local server; preserve any new data; restore matched source and SQLite snapshots from the pre-change workspace backup. For eventual Cloudflare cutover, first record old Worker/routes/bindings, export remote data, rehearse isolated recovery and test old/new schema compatibility. See DEPLOYMENT.md. No rollback of live infrastructure is needed because none was changed.
+
+Local restore verification: the pre-change source and matched database were restored into an isolated directory. Restored Django system checks passed and SQLite integrity was OK. See docs/BACKUP_RESTORE_TEST.json. This validates the local backup only, not any remote production backup.

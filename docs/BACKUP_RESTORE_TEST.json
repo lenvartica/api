@@ -1,0 +1,9 @@
+{
+  "source_archive": "backups/decan-20261129-162105.zip",
+  "sqlite_backup": "backups/decan-20261129-162105.sqlite3",
+  "isolated_source_restore": "passed",
+  "restored_database_integrity": "ok",
+  "restored_table_count": 16,
+  "restored_django_check": "System check identified no issues (0 silenced).",
+  "production_backup": false
+}

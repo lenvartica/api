@@ -1,0 +1,14 @@
+{
+  "django_tests": {
+    "passed": 36,
+    "failed": 0
+  },
+  "django_check": "passed",
+  "migration_drift": "none",
+  "browser_smoke_checks": 10,
+  "gateway_typescript": "passed",
+  "gateway_wrangler_dry_run": "passed",
+  "cloudflare_python_d1_runtime": "not tested",
+  "cloudflare_deployment": "not attempted",
+  "live_webhook_transport": "not tested; mocked signature/retry transport only"
+}

@@ -8,7 +8,7 @@ if not DEBUG and os.environ.get('CLOUDFLARE_RUNTIME') != '1' and SECRET_KEY == '
 ALLOWED_HOSTS = ['localhost','127.0.0.1','testserver','.e2b.app','api.decankonnect.co.ke']
 CSRF_TRUSTED_ORIGINS = ['https://*.e2b.app','https://api.decankonnect.co.ke']
 INSTALLED_APPS = ['django.contrib.admin','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles','hub']
-MIDDLEWARE = ['django.middleware.security.SecurityMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.contrib.messages.middleware.MessageMiddleware','django.middleware.clickjacking.XFrameOptionsMiddleware','hub.middleware.RecordUsage']
+MIDDLEWARE = ['django.middleware.security.SecurityMiddleware','django.contrib.sessions.middleware.SessionMiddleware','django.middleware.common.CommonMiddleware','django.middleware.csrf.CsrfViewMiddleware','django.contrib.auth.middleware.AuthenticationMiddleware','django.contrib.messages.middleware.MessageMiddleware','django.middleware.clickjacking.XFrameOptionsMiddleware','hub.middleware.RecordUsage','hub.middleware.AbuseProtection']
 ROOT_URLCONF = 'config.urls'
 TEMPLATES = [{'BACKEND':'django.template.backends.django.DjangoTemplates','DIRS':[],'APP_DIRS':True,'OPTIONS':{'context_processors':['django.template.context_processors.request','django.contrib.auth.context_processors.auth','django.contrib.messages.context_processors.messages']}}]
 DATABASES = {'default':{'ENGINE':'django.db.backends.sqlite3','NAME':BASE_DIR/'db.sqlite3'}}
@@ -28,3 +28,10 @@ if os.environ.get('CLOUDFLARE_RUNTIME') == '1':
     from workers import env
     SECRET_KEY = env.DJANGO_SECRET_KEY
     DATABASES = {'default':{'ENGINE':'django_cf.db.backends.d1','CLOUDFLARE_BINDING':'DB'}}
+WEBHOOK_ALLOWED_HOSTS = [h.strip().lower() for h in os.environ.get('WEBHOOK_ALLOWED_HOSTS','').split(',') if h.strip()]
+DATA_UPLOAD_MAX_MEMORY_SIZE = 262144
+SESSION_COOKIE_AGE = 43200
+SESSION_COOKIE_SAMESITE = 'Lax'
+EDGE_SHARED_SECRET = os.environ.get('EDGE_SHARED_SECRET','')
+if os.environ.get('CLOUDFLARE_RUNTIME') == '1':
+    EDGE_SHARED_SECRET = getattr(env,'EDGE_SHARED_SECRET','')

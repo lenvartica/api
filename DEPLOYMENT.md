@@ -29,3 +29,13 @@ Reassign the API custom domain to its recorded previous Worker deployment. Keep 
 ## Costs
 
 No Cloudflare service is provisioned here. Workers/D1/DO quotas and any billable usage depend on account plan and current Cloudflare pricing. AI, R2, Queues and Vectorize are not required by this local release and must not be represented as free or enabled.
+
+## v0.2 additions
+
+The TypeScript gateway in gateway/ passes tsc and Wrangler deploy --dry-run (bundle only, not deployed). Configure identical EDGE_SHARED_SECRET Worker secrets for gateway and Python service. Binding APP targets decan-api-hub-staging; QUOTAS references its SQLite-backed Durable Object. Do not expose the Python backend on Workers.dev or a public route when enforcing gateway quotas. Initial configuration is a staging candidate, not an approved production topology.
+
+Cloudflare native job scheduling and network delivery are not wired up. Local run_jobs uses an in-process client for handler checks and Python sockets for webhook delivery; do not deploy those socket operations to Python Workers. Implement a Workers fetch/Queues adapter and tested scheduled entrypoint before claiming Cloudflare background processing.
+
+Local project backup before the v0.2 migration is in ../backups/decan-20261129-162105.zip plus a separate consistent SQLite backup and SHA-256 manifest. Archive CRC and SQLite integrity checks passed. These are backups of the workspace v0.1 application, not of the inaccessible live website. Roll back local code/data together with the server stopped, using the matched source and DB snapshots. Backup recovery has not been rehearsed against Cloudflare.
+
+Local restore verification: the pre-change source and matched database were restored into an isolated directory. Restored Django system checks passed and SQLite integrity was OK. See docs/BACKUP_RESTORE_TEST.json. This validates the local backup only, not any remote production backup.

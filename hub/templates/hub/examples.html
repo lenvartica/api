@@ -1,0 +1,57 @@
+<div class="panel"><h2>Integration examples</h2><p>These call this running workspace. Replace YOUR_KEY with your own key, supplied from a secret manager. Code examples are illustrative and have not been executed in every language.</p>
+<details open><summary>Python</summary><pre>import os
+import urllib.request
+request = urllib.request.Request(
+    "{{request.scheme}}://{{request.get_host}}/v1/account",
+    headers={"Authorization": "Bearer " + os.environ["DECAN_API_KEY"]},
+)
+with urllib.request.urlopen(request, timeout=10) as response:
+    print(response.read().decode())</pre></details>
+<details><summary>JavaScript</summary><pre>const response = await fetch("{{request.scheme}}://{{request.get_host}}/v1/account", {
+  headers: { Authorization: `Bearer ${process.env.DECAN_API_KEY}` }
+});
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+console.log(await response.json());</pre></details>
+<details><summary>TypeScript</summary><pre>type Account = { username: string; scope: string };
+const response = await fetch("{{request.scheme}}://{{request.get_host}}/v1/account", {
+  headers: { Authorization: `Bearer ${process.env.DECAN_API_KEY}` }
+});
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+const account: Account = await response.json();</pre></details>
+<details><summary>cURL</summary><pre>curl --fail-with-body \
+  -H "Authorization: Bearer $DECAN_API_KEY" \
+  "{{request.scheme}}://{{request.get_host}}/v1/account"</pre></details>
+<details><summary>PHP</summary><pre>&lt;?php
+$client = curl_init("{{request.scheme}}://{{request.get_host}}/v1/account");
+curl_setopt_array($client, [
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_TIMEOUT =&gt; 10,
+  CURLOPT_HTTPHEADER =&gt; ["Authorization: Bearer " . getenv("DECAN_API_KEY")]
+]);
+$body = curl_exec($client);
+if ($body === false) { throw new Exception(curl_error($client)); }
+echo $body;
+curl_close($client);</pre></details>
+<details><summary>Dart</summary><pre>import 'dart:io';
+
+final client = HttpClient();
+try {
+  final request = await client.getUrl(
+    Uri.parse('{{request.scheme}}://{{request.get_host}}/v1/account'));
+  request.headers.set('Authorization',
+    'Bearer ${Platform.environment["DECAN_API_KEY"]}');
+  final response = await request.close();
+  await stdout.addStream(response);
+} finally {
+  client.close();
+}</pre></details>
+<details><summary>Java</summary><pre>import java.net.URI;
+import java.net.http.*;
+
+var request = HttpRequest.newBuilder()
+  .uri(URI.create("{{request.scheme}}://{{request.get_host}}/v1/account"))
+  .header("Authorization", "Bearer " + System.getenv("DECAN_API_KEY"))
+  .GET().build();
+var response = HttpClient.newHttpClient().send(
+  request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());</pre></details><p>Do not embed production keys in browser JavaScript or public mobile application bundles. Use your own application backend for privileged access. Environment labels distinguish keys but do not provide isolated databases in this release.</p></div>

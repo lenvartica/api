@@ -1,0 +1,1 @@
+{"name":"decan-gateway","private":true,"scripts":{"check":"tsc --noEmit","dev":"wrangler dev","deploy:staging":"wrangler deploy"},"devDependencies":{"@cloudflare/workers-types":"^4.0.0","typescript":"^5.0.0","wrangler":"^4.0.0"}}
