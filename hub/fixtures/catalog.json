@@ -1,0 +1,104 @@
+[
+{
+  "model": "hub.api",
+  "pk": 1,
+  "fields": {
+    "name": "Platform health",
+    "slug": "health",
+    "description": "Database-backed health check and application version.",
+    "category": "Infrastructure",
+    "version": "v1",
+    "path": "/v1/health",
+    "method": "GET",
+    "authentication": false,
+    "published": true,
+    "status": "Beta",
+    "updated": "2026-11-29T16:17:41.023Z"
+  }
+},
+{
+  "model": "hub.api",
+  "pk": 2,
+  "fields": {
+    "name": "API registry",
+    "slug": "registry",
+    "description": "Discover published first-party APIs and their metadata.",
+    "category": "Developer tools",
+    "version": "v1",
+    "path": "/v1/apis",
+    "method": "GET",
+    "authentication": false,
+    "published": true,
+    "status": "Beta",
+    "updated": "2026-11-29T16:17:41.025Z"
+  }
+},
+{
+  "model": "hub.api",
+  "pk": 3,
+  "fields": {
+    "name": "Service status",
+    "slug": "status",
+    "description": "Administrator-controlled API lifecycle information.",
+    "category": "Infrastructure",
+    "version": "v1",
+    "path": "/v1/status",
+    "method": "GET",
+    "authentication": false,
+    "published": true,
+    "status": "Beta",
+    "updated": "2026-11-29T16:17:41.027Z"
+  }
+},
+{
+  "model": "hub.api",
+  "pk": 4,
+  "fields": {
+    "name": "Developer account",
+    "slug": "account",
+    "description": "Read your authenticated developer account identity.",
+    "category": "Account",
+    "version": "v1",
+    "path": "/v1/account",
+    "method": "GET",
+    "authentication": true,
+    "published": true,
+    "status": "Beta",
+    "updated": "2026-11-29T16:17:41.029Z"
+  }
+},
+{
+  "model": "hub.api",
+  "pk": 5,
+  "fields": {
+    "name": "Usage analytics",
+    "slug": "usage",
+    "description": "Inspect your recorded requests, errors and latency.",
+    "category": "Account",
+    "version": "v1",
+    "path": "/v1/usage",
+    "method": "GET",
+    "authentication": true,
+    "published": true,
+    "status": "Beta",
+    "updated": "2026-11-29T16:17:41.030Z"
+  }
+},
+{
+  "model": "hub.api",
+  "pk": 6,
+  "fields": {
+    "name": "OpenAPI schema",
+    "slug": "schema",
+    "description": "Machine-readable reference for this application.",
+    "category": "Developer tools",
+    "version": "v1",
+    "path": "/v1/docs",
+    "method": "GET",
+    "authentication": false,
+    "published": true,
+    "status": "Beta",
+    "updated": "2026-11-29T16:17:41.032Z"
+  }
+}
+]

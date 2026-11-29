@@ -1,11 +1,7 @@
+.env
+.dev.vars
+*.sqlite3
+__pycache__/
+.venv/
 node_modules/
 .wrangler/
-.cloudflare/
-.env
-.env.*
-!.env.example
-dist/
-build/
-coverage/
-.DS_Store
-*.log

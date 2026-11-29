@@ -1,8 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /dashboard
-Disallow: /projects
-Disallow: /collections
-Disallow: /admin
-Disallow: /settings
-Sitemap: /sitemap.xml

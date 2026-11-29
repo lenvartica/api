@@ -1,24 +1,11 @@
 # Security
 
-## Reporting
+Development only. No audit or production readiness certification is claimed.
 
-Do not publish exploitable details or credentials in public issues. Responsible disclosure should include reproduction steps and impact.
+Implemented: Django password hashing/validation; CSRF/session checks; user ownership on keys and saved requests; hashed cryptographically generated secrets; key revocation/expiry; no external proxy; template escaping; ORM parameterization; CSP, nosniff and referrer headers; no auth values or request bodies in usage records.
 
-## Platform principles
+Not implemented: distributed atomic rate limiting, login/registration abuse throttles, Turnstile, WAF configuration, Cloudflare Access, email verification/reset, automated retention, account deletion, advanced audit access controls, input body caps at the gateway, comprehensive production dependency/runtime audits. The Django admin permits staff database edits and records its own change history, but is not the requested premium custom admin.
 
-- Never trust user-supplied URLs.
-- Never log API keys or authorization headers.
-- Never treat HTTP 200 from a homepage as functional verification.
-- Never expose cloud metadata or internal destinations through the playground.
-- Never use provider credentials without authorization.
-- Never claim legal permission from technical accessibility.
+Local quota is a database count before request recording, so concurrent requests can exceed it. Do not use it as a production security boundary. Public routes are not locally throttled. Test keys currently have one fixed read-only scope. No live keys or granular permission registry exist.
 
-## Secrets
-
-Use Cloudflare secrets for platform-level credentials.
-
-User-managed credentials require authenticated ownership checks and encryption before production persistence is enabled.
-
-## Current starter limitation
-
-The initial outbound policy covers common IPv4 private ranges and internal hostnames. IPv6 private/reserved destination handling and DNS rebinding defenses must be completed before broad public proxy-style usage.
+Logs are stored until manually purged. Before production configure an approved retention period and scheduled deletion. Admin access is enforced by Django staff permissions, not a hidden URL. Create admins interactively; never share development passwords.

@@ -1,41 +1,31 @@
-# Deployment
+# Deployment and rollback
 
-## 1. Authenticate
+## Local
 
-```bash
-npx wrangler login
-```
+Follow README. Use the preview only with non-sensitive development data. The Django runserver is not a production server.
 
-## 2. Create resources
+## Cloudflare staging — blocked / unverified
 
-```bash
-npx wrangler d1 create decan_api_hub
-npx wrangler kv namespace create CACHE
-npx wrangler r2 bucket create decan-api-hub-assets
-npx wrangler queues create decan-api-hub-verification
-```
+Official reference: https://developers.cloudflare.com/workers/languages/python/packages/django/
 
-Put returned IDs into `wrangler.jsonc`.
+The included worker uses the official WSGI adapter pattern. Configuration has no invented account IDs and no production route. It is deliberately incomplete until account-owned resources are available.
 
-## 3. Apply database
+1. Obtain existing repository/deployment configuration and inventory project-owned resources.
+2. Verify source, database and configuration backups and rehearse restoring them. This project does not contain a backup of the existing production system.
+3. Install uv and the official pywrangler tooling using current Cloudflare instructions. Resolve dependencies from pyproject.toml and pin the tested lockfile.
+4. Create an isolated staging D1 database using official tooling. Add its returned DB binding to wrangler.jsonc; do not substitute guessed IDs.
+5. Set DJANGO_SECRET_KEY using `uv run pywrangler secret put DJANGO_SECRET_KEY`. Never put it in source. Add staging hostname to the allowed-host and CSRF configuration.
+6. Validate local Python Worker startup with `uv run pywrangler dev`. Test django-cf migrations and ORM operations on staging using the supported tooling for the installed django-cf release. No remote migration command is claimed as verified here.
+7. Implement and test distributed gateway quotas, anonymous rate limiting, auth abuse controls, retention, observability, production logging, verification/reset recovery and production security settings. Supply reviewed policies before public registration.
+8. Run Django tests, Worker runtime tests, dependency audits and `manage.py check --deploy` with production settings. Add HSTS only after HTTPS/routing is verified.
+9. Deploy staging with `uv run pywrangler deploy` only after bindings, migrations and tests pass. No deploy has been run in this workspace.
+10. Run staging smoke, browser, concurrency, auth, key lifecycle and restore tests before authorizing production.
+11. Record old Worker version, domain route and bindings. Cut over only api.decankonnect.co.ke. Do not alter the main site or unrelated records.
 
-```bash
-npm run db:migrate:remote
-```
+## Rollback
 
-## 4. Validate
+Reassign the API custom domain to its recorded previous Worker deployment. Keep the previous service and compatible database available until validation is complete. If schema/data changes are incompatible, restore a verified database export into isolation and explicitly approve the recovery/cutover plan; never blindly reverse destructive migrations. Take a backup immediately before any local migration as well.
 
-```bash
-npm run typecheck
-npm run build
-```
+## Costs
 
-## 5. Deploy
-
-```bash
-npm run deploy
-```
-
-## Custom domain
-
-Attach the Worker to the intended Cloudflare zone after the first successful deployment. Do not claim the domain is live until DNS and Worker routing have been verified.
+No Cloudflare service is provisioned here. Workers/D1/DO quotas and any billable usage depend on account plan and current Cloudflare pricing. AI, R2, Queues and Vectorize are not required by this local release and must not be represented as free or enabled.
