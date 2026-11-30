@@ -15,3 +15,18 @@ path('v1/analytics',a.analytics),path('v1/monitoring',a.monitoring),path('v1/too
 urlpatterns += [path('v1/auth/csrf',schema.csrf),path('robots.txt',schema.robots),path('sitemap.xml',schema.sitemap)]
 urlpatterns += [path('internal/identity',a.edge_identity)]
 urlpatterns += [path('operations/',w.operations)]
+
+# Temporary diagnostics: when DECAN_DEBUG_ERRORS=1 the 500 page shows the Python traceback.
+handler500 = 'config.urls.server_error'
+def server_error(request):
+    import sys, traceback, os
+    from django.http import HttpResponse
+    flag = os.environ.get('DECAN_DEBUG_ERRORS', '')
+    try:
+        from workers import env
+        flag = flag or str(getattr(env, 'DECAN_DEBUG_ERRORS', '') or '')
+    except Exception:
+        pass
+    if flag == '1':
+        return HttpResponse(''.join(traceback.format_exception(*sys.exc_info())), status=500, content_type='text/plain')
+    return HttpResponse('<h1>Server Error (500)</h1>', status=500)

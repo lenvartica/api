@@ -53,3 +53,14 @@ if _host_config:
     ALLOWED_HOSTS = [h.strip() for h in _host_config.split(',') if h.strip()]
 if _origin_config:
     CSRF_TRUSTED_ORIGINS = [h.strip() for h in _origin_config.split(',') if h.strip()]
+
+# Send errors (with tracebacks) to the Worker log so they show in Cloudflare Logs.
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {'console': {'class': 'logging.StreamHandler'}},
+    'loggers': {
+        'django.request': {'handlers': ['console'], 'level': 'ERROR', 'propagate': False},
+        'django.security': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
+    },
+}
