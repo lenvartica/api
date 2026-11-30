@@ -16,3 +16,8 @@ for name in ['config','hub']:
         shutil.copy2(source,out)
 shutil.copy2(ROOT/'worker.py',DEST/'worker.py')
 print('Worker source staged (Python modules and templates only).')
+# Fail the build early, with a clear message, if required files are missing from the repo.
+_required=['config/settings.py','config/urls.py','config/__init__.py','hub/models.py','hub/views.py','worker.py']
+_missing=[r for r in _required if not (DEST/r).is_file()]
+if _missing:
+    raise SystemExit('BUILD ERROR: missing from the repository: '+', '.join(_missing)+'. Upload the full project, keeping the folder structure (config/settings.py must be inside the config folder).')
