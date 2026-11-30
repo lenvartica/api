@@ -64,3 +64,13 @@ LOGGING = {
         'django.security': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
     },
 }
+
+if os.environ.get('CLOUDFLARE_RUNTIME') == '1':
+    # Pyodide has no tz database (no 'tzdata' package), so zoneinfo.ZoneInfo('Africa/Nairobi') fails.
+    # Nairobi is a fixed UTC+03:00 with no daylight saving, so use a fixed-offset timezone instead.
+    import datetime as _dt, functools as _ft
+    from django.utils import timezone as _tz
+    @_ft.lru_cache()
+    def _default_tz():
+        return _dt.timezone(_dt.timedelta(hours=3), 'EAT')
+    _tz.get_default_timezone = _default_tz
