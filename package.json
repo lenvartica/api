@@ -3,7 +3,7 @@
   "private": true,
   "description": "Django Python Worker. This file only exists so a default 'npm run build' step succeeds; the real build is scripts/prepare_worker.py.",
   "scripts": {
-    "build": "python3 scripts/cloudflare_build.py",
+    "build": "python3 scripts/prepare_worker.py",
     "deploy": "uv run pywrangler deploy"
   }
 }
