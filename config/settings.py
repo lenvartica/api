@@ -74,3 +74,7 @@ if os.environ.get('CLOUDFLARE_RUNTIME') == '1':
     def _default_tz():
         return _dt.timezone(_dt.timedelta(hours=3), 'EAT')
     _tz.get_default_timezone = _default_tz
+
+if os.environ.get('CLOUDFLARE_RUNTIME') == '1':
+    # hashlib.pbkdf2_hmac does not exist on Pyodide; use the pure-Python hasher for new passwords.
+    PASSWORD_HASHERS = ['hub.hashers.PurePBKDF2Hasher']
