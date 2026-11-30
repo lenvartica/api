@@ -1,12 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "decan-api-hub-staging",
+  "name": "api",
   "main": "worker_src/worker.py",
   "compatibility_date": "2026-11-29",
   "compatibility_flags": [
     "python_workers"
   ],
   "workers_dev": true,
+  "vars": {
+    "DJANGO_SECRET_KEY": "6RkcpjLXE9s8McPVmgQoqR0ewH1g4kS-gqzMBBb6sVGkK-GflESM0VuRf8G7IBbhfnt9076vX9HUSbNrP6aWcw",
+    "EDGE_SHARED_SECRET": "mw8VQEmMfE9YiGCB6nTyBk4u52zlw0c3559rXBr-FtA",
+    "DECAN_ALLOWED_HOSTS": ".workers.dev,api.decankonnect.co.ke",
+    "DECAN_CSRF_TRUSTED_ORIGINS": "https://*.workers.dev,https://api.decankonnect.co.ke"
+  },
   "build": {
     "command": "python3 scripts/prepare_worker.py"
   }
