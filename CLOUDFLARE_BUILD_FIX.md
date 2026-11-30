@@ -45,3 +45,7 @@ The build script stages only owned application Python modules and HTML templates
 References:
 - https://developers.cloudflare.com/workers/languages/python/
 - https://developers.cloudflare.com/workers/languages/python/packages/django/
+
+## Update 2026-11-30
+
+A root package.json was added whose `build` script runs `scripts/prepare_worker.py`, so a default `npm run build` no longer fails. The Deploy command must still be `uv run pywrangler deploy` (not `npx wrangler deploy`), because Python dependencies are packaged by pywrangler. Preferred build command remains: `python -m pip install uv && uv sync --locked && uv run python scripts/prepare_worker.py`.

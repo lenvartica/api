@@ -8,6 +8,6 @@
   ],
   "workers_dev": true,
   "build": {
-    "command": "python scripts/prepare_worker.py"
+    "command": "python3 scripts/prepare_worker.py"
   }
 }
